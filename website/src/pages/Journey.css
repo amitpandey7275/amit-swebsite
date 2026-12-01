@@ -1,120 +1,212 @@
-.journey-container{
 
-padding:60px;
-
-text-align:center;
-
-background:#f9f9f9;
-
-min-height:100vh;
-
+.journey-container {
+  min-height: 100vh;
+  padding: 50px 20px 80px;
+  background: #eee8dc;
+  color: #30271f;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-.journey-container h2{
-
-font-size:34px;
-
-margin-bottom:40px;
-
+.book-header {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 45px;
+  padding: 45px 20px;
 }
 
-
-/* timeline */
-
-.timeline{
-
-position:relative;
-
-max-width:700px;
-
-margin:auto;
-
+.book-subtitle {
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: #96744e;
 }
 
-/* vertical line */
-
-.timeline::before{
-
-content:"";
-
-position:absolute;
-
-left:50%;
-
-width:4px;
-
-background:#007bff;
-
-top:0;
-
-bottom:0;
-
-transform:translateX(-50%);
-
+.book-header h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  margin: 15px 0;
+  color: #392b20;
 }
 
-/* items */
-
-.timeline-item{
-
-background:white;
-
-padding:20px;
-
-border-radius:10px;
-
-width:45%;
-
-box-shadow:0 4px 10px rgba(0,0,0,0.1);
-
-margin-bottom:30px;
-
-position:relative;
-
+.book-description {
+  font-size: 17px;
+  color: #786957;
+  font-style: italic;
 }
 
-/* left side */
-
-.timeline-item:nth-child(odd){
-
-left:0;
-
+.write-story-btn {
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: #765333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
 }
 
-/* right side */
-
-.timeline-item:nth-child(even){
-
-left:55%;
-
+.write-story-btn:hover {
+  background: #503820;
 }
 
-/* year */
-
-.timeline-item h3{
-
-color:#007bff;
-
-margin-bottom:10px;
-
+.story-editor {
+  max-width: 850px;
+  margin: 0 auto 50px;
+  padding: 30px;
+  background: #fffdf8;
+  border: 1px solid #d7c7ae;
+  box-shadow: 0 8px 25px rgba(50, 35, 20, 0.12);
 }
 
-/* mobile responsive */
-
-@media(max-width:768px){
-
-.timeline::before{
-
-left:20px;
-
+.story-editor h2 {
+  margin-top: 0;
+  text-align: center;
 }
 
-.timeline-item{
-
-width:90%;
-
-left:40px !important;
-
+.story-editor input,
+.story-editor textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 15px 0;
+  padding: 13px;
+  border: 1px solid #d4c5b1;
+  background: #fffefa;
+  font-family: inherit;
+  font-size: 16px;
 }
 
+.story-editor textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.editor-actions button {
+  padding: 12px 22px;
+  border: none;
+  background: #765333;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.book-content {
+  max-width: 850px;
+  margin: auto;
+  padding: 55px 65px;
+  background: #fffdf7;
+  border: 1px solid #e0d3c0;
+  box-shadow: 0 12px 35px rgba(50, 35, 20, 0.13);
+}
+
+.book-intro {
+  text-align: center;
+  padding: 30px 0 65px;
+  border-bottom: 1px solid #d9cbb7;
+  margin-bottom: 55px;
+}
+
+.book-intro span {
+  letter-spacing: 4px;
+  color: #a17c4e;
+  font-size: 12px;
+}
+
+.book-intro h2 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.book-intro p {
+  max-width: 550px;
+  margin: auto;
+  color: #786957;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.book-chapter {
+  padding: 15px 0 55px;
+  margin-bottom: 45px;
+  border-bottom: 1px solid #e2d7c8;
+}
+
+.chapter-number {
+  color: #a17c4e;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.book-chapter h2 {
+  font-size: 30px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: #392b20;
+}
+
+.chapter-meta {
+  color: #9a8976;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.chapter-text {
+  font-size: 18px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #40372e;
+}
+
+.draft-label {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 8px;
+  background: #f3e3c6;
+  color: #80551d;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.empty-book {
+  text-align: center;
+  padding: 40px 0;
+  color: #8b7965;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .journey-container {
+    padding: 20px 12px 50px;
+  }
+
+  .book-header {
+    padding: 30px 10px;
+  }
+
+  .book-content {
+    padding: 30px 22px;
+  }
+
+  .book-intro h2 {
+    font-size: 26px;
+  }
+
+  .book-chapter h2 {
+    font-size: 25px;
+  }
+
+  .chapter-text {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .story-editor {
+    padding: 20px;
+  }
 }

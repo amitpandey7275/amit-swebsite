@@ -1,42 +1,50 @@
-import React,{useState} from "react";
-import axios from "axios";
 
-function Upload(){
+import React, { useState } from "react";
+import api from "../api";
 
-const [image,setImage] = useState(null);
+function Upload() {
+  const [image, setImage] = useState(null);
 
-const handleUpload = async(e)=>{
-e.preventDefault();
+  const handleUpload = async (e) => {
+    e.preventDefault();
 
-const formData = new FormData();
-formData.append("photo",image);   // ⚠️ yaha change
+    if (!image) {
+      alert("Please select an image first.");
+      return;
+    }
 
-await axios.post("http://localhost:5000/upload",formData);
+    const formData = new FormData();
+    formData.append("photo", image);
 
-alert("Image uploaded");
-}
+    try {
+      await api.post("/upload", formData, {
+        headers: {
+          Authorization: `Bearer ${sessionStorage.getItem("token")}`
+        }
+      });
 
-return(
+      alert("Image uploaded successfully!");
+      setImage(null);
+    } catch (err) {
+      alert(err.response?.data?.message || "Image upload failed.");
+    }
+  };
 
-<div>
+  return (
+    <div>
+      <h2>Upload Photo</h2>
 
-<h2>Upload Photo</h2>
+      <form onSubmit={handleUpload}>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImage(e.target.files[0])}
+        />
 
-<form onSubmit={handleUpload}>
-
-<input
-type="file"
-onChange={(e)=>setImage(e.target.files[0])}
-/>
-
-<button type="submit">Upload</button>
-
-</form>
-
-</div>
-
-)
-
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+  );
 }
 
 export default Upload;

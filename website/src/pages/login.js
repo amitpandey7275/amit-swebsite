@@ -1,98 +1,87 @@
+
 import React, { useState } from "react";
-import axios from "axios";
-import { useNavigate, Link, useLocation } from "react-router-dom";
+import api from "../api";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-const navigate = useNavigate();
-const location = useLocation();   // ✅ यह missing था
+  const navigate = useNavigate();
+  const location = useLocation();
 
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
 
-const handleLogin = async (e) => {
+    try {
+      const res = await api.post("/login", { email, password });
 
-e.preventDefault();
+      sessionStorage.setItem("token", res.data.token);
+      sessionStorage.setItem("role", res.data.role);
+      sessionStorage.setItem("user", JSON.stringify(res.data.user));
 
-try {
+      navigate(location.state?.from?.pathname || "/journey");
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Login failed. Please try again."
+      );
+    }
+  };
 
-const res = await axios.post(
-"https://amit-swebsite.onrender.com/login",
-{
-email,
-password
-}
-);
+  return (
+    <div className="login-page">
+      <div className="login-card">
+        <div className="login-brand">MY LIFE JOURNEY</div>
+        <div className="login-icon">📖</div>
 
-if(res.data.message === "Login successful"){
+        <h1>Welcome Back</h1>
 
-alert("Login successful");
+        <p className="login-subtitle">
+          Every chapter begins with a new page.
+        </p>
 
-sessionStorage.setItem("token","user_logged");
+        <form onSubmit={handleLogin}>
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-// redirect to page user clicked
-const redirectTo = location.state?.from || "/";
-navigate(redirectTo);
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-}else{
+          <button type="submit">Login to Your Account</button>
+        </form>
 
-alert(res.data.message);
+        {error && <p className="login-error">{error}</p>}
 
-}
+        <div className="login-divider">
+          <span>OR</span>
+        </div>
 
-}
-catch(err){
+        <p className="register-text">
+          New to this journey?
+          <Link to="/register"> Create an Account</Link>
+        </p>
 
-console.log(err);
-alert("Login failed");
-
-}
-
-};
-
-return(
-
-<div className="login-container">
-
-<div className="login-card">
-
-<h2>Login</h2>
-
-<form onSubmit={handleLogin}>
-
-<input
-type="email"
-placeholder="Enter Email"
-value={email}
-onChange={(e)=>setEmail(e.target.value)}
-required
-/>
-
-<input
-type="password"
-placeholder="Enter Password"
-value={password}
-onChange={(e)=>setPassword(e.target.value)}
-required
-/>
-
-<button type="submit">
-Login
-</button>
-
-</form>
-
-<p>
-New User? <Link to="/register">Register here</Link>
-</p>
-
-</div>
-
-</div>
-
-)
-
+        <p className="login-footer">
+          A collection of memories, moments and stories.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export default Login;

@@ -1,91 +1,93 @@
-import axios from "axios";
-import {useState} from "react";
-import {useNavigate, Link} from "react-router-dom";
+
+import React, { useState } from "react";
+import api from "../api";
+import { useNavigate, Link } from "react-router-dom";
 import "./Register.css";
 
-function Register(){
+function Register() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-const [name,setName] = useState("");
-const [email,setEmail] = useState("");
-const [password,setPassword] = useState("");
+  const navigate = useNavigate();
 
-const navigate = useNavigate();
+  const registerUser = async (e) => {
+    e.preventDefault();
+    setError("");
 
-const registerUser = async (e) => {
+    try {
+      await api.post("/register", { name, email, password });
 
-e.preventDefault();
+      alert("Registration successful! Please login.");
+      navigate("/login");
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Registration failed. Please try again."
+      );
+    }
+  };
 
-try{
+  return (
+    <div className="register-page">
+      <div className="register-card">
+        <div className="register-brand">MY LIFE JOURNEY</div>
+        <div className="register-icon">📖</div>
 
-await axios.post(
-"https://amit-swebsite.onrender.com/register",
-{name,email,password}
-);
+        <h1>Begin Your Journey</h1>
 
-alert("Registration successful");
+        <p className="register-subtitle">
+          Create your account and become part of this story.
+        </p>
 
-navigate("/login");
+        <form onSubmit={registerUser}>
+          <label>Full Name</label>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
 
-}
-catch(err){
-console.log(err);
-alert("Registration failed");
-}
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-};
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Create a password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-return(
+          <button type="submit">Create Account</button>
+        </form>
 
-<div className="register-container">
+        {error && <p className="register-error">{error}</p>}
 
-<div className="register-card">
+        <div className="register-divider">
+          <span>OR</span>
+        </div>
 
-<h2>Create Account</h2>
+        <p className="register-login-text">
+          Already have an account?
+          <Link to="/login"> Login Here</Link>
+        </p>
 
-<form onSubmit={registerUser}>
-
-<input
-placeholder="Enter Name"
-onChange={(e)=>setName(e.target.value)}
-required
-/>
-
-<input
-type="tel"
-placeholder="Enter Mobile Number"
-required
-/>
-
-<input
-type="email"
-placeholder="Enter Email"
-onChange={(e)=>setEmail(e.target.value)}
-required
-/>
-
-<input
-type="password"
-placeholder="Enter Password"
-onChange={(e)=>setPassword(e.target.value)}
-required
-/>
-
-<button type="submit">
-Register
-</button>
-
-</form>
-
-<p>
-Already have an account? <Link to="/login">Login</Link>
-</p>
-
-</div>
-
-</div>
-
-)
-
+        <p className="register-footer">
+          Every great story starts with a beginning.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export default Register;

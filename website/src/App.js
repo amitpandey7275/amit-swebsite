@@ -7,6 +7,7 @@ import Gallery from "./pages/Gallery";
 import Upload from "./pages/upload";
 import Journey from "./pages/Journey";
 import ProtectedRoute from "./ProtectedRoute";
+import WriteStory from "./pages/WriteStory";
 
 function App() {
   return (
@@ -28,6 +29,14 @@ function App() {
           }
         />
 
+<Route
+  path="/write-story"
+  element={
+    <ProtectedRoute adminOnly={true}>
+      <WriteStory />
+    </ProtectedRoute>
+  }
+/>
         <Route
           path="/journey"
           element={
