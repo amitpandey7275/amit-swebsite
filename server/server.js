@@ -160,7 +160,7 @@ app.get("/photos", authenticateUser, async (req, res) => {
 app.use("/uploads", express.static(uploadDir));
 
 // JOURNEY ROUTES
-const journeyRoutes = require("./routes/Journey");
+const journeyRoutes = require("./routes/journey");
 app.use("/api/stories", journeyRoutes);
 
 // REACT BUILD
